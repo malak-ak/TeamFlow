@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamFlow Pro - Streamline Your Team Collaboration</title>
+    <meta name="description" content="Transform your workforce complexity into a competitive advantage with TeamFlow Pro - where human potential meets intelligent automation.">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563EB'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E">
+</head>
+<body class="bg-background">
+    <!-- Navigation -->
+    <div id="navigation"></div>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-primary-50 to-accent-50 overflow-hidden">
+        <div class="absolute inset-0 bg-white/50 animate-pulse opacity-30"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-primary-100/20 via-transparent to-accent-100/20 animate-pulse"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <!-- Role Selection Tabs -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-2 mb-8 animate-fade-in-up">
+                        <button onclick="switchRole('it')" id="role-it" class="role-tab px-4 py-2 rounded-full text-sm font-medium bg-primary text-white transform transition-all duration-300 hover:scale-110 hover:shadow-lg">
+                            Directeur IT
+                        </button>
+                        <button onclick="switchRole('hr')" id="role-hr" class="role-tab px-4 py-2 rounded-full text-sm font-medium bg-secondary-200 text-secondary-700 hover:bg-secondary-300 transform transition-all duration-300 hover:scale-110 hover:shadow-lg">
+                            Leader RH
+                        </button>
+                        <button onclick="switchRole('manager')" id="role-manager" class="role-tab px-4 py-2 rounded-full text-sm font-medium bg-secondary-200 text-secondary-700 hover:bg-secondary-300 transform transition-all duration-300 hover:scale-110 hover:shadow-lg">
+                            Manager
+                        </button>
+                        <button onclick="switchRole('employee')" id="role-employee" class="role-tab px-4 py-2 rounded-full text-sm font-medium bg-secondary-200 text-secondary-700 hover:bg-secondary-300 transform transition-all duration-300 hover:scale-110 hover:shadow-lg">
+                            Employé
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Hero Content -->
+                    <div id="hero-content" class="animate-fade-in-up">
+                        <h1 class="text-4xl lg:text-6xl font-semibold text-text-primary mb-6 text-balance animate-fade-in-up" style="animation-delay: 0.1s;">
+                            Transformez la complexité en <span class="text-primary">avantage concurrentiel</span>
+                        </h1>
+                        <p class="text-xl text-text-secondary mb-8 text-balance animate-fade-in-up" style="animation-delay: 0.2s;">
+                            Où le potentiel humain rencontre l'automatisation intelligente. Construisez des équipes qui s'épanouissent avec notre écosystème de travail numérique intégré.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-fade-in-up" style="animation-delay: 0.3s;">
+                            <a href="contact_and_demo.html" class="btn-primary text-center transform transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                                Essai Gratuit 30 Jours
+                            </a>
+                            <a href="platform_overview.html" class="btn-secondary text-center transform transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                                Voir la Plateforme
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Trust Signals -->
+                    <div class="mt-12 flex flex-wrap justify-center lg:justify-start gap-6 items-center">
+                        <div class="flex items-center gap-2">
+                            <svg class="h-5 w-5 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-sm text-text-secondary">RGPD Conforme</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="h-5 w-5 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-sm text-text-secondary">ISO 27001</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="h-5 w-5 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="text-sm text-text-secondary">99.9% Uptime</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="relative">
+                    <div class="relative z-10 animate-fade-in-up">
+                        <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" 
+                             alt="Équipe collaborative travaillant ensemble dans un environnement moderne avec des écrans et des outils numériques" 
+                             class="w-full h-96 lg:h-[500px] object-cover rounded-2xl shadow-2xl transition-transform duration-700 hover:scale-105"
+                             loading="lazy">
+                    </div>
+                    <!-- Floating Elements -->
+                    <div class="absolute -top-4 -right-4 bg-white rounded-lg shadow-lg p-4 hidden lg:block animate-float animate-delay-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-3 h-3 bg-success rounded-full animate-pulse"></div>
+                            <span class="text-sm font-medium">+47% Productivité</span>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 bg-white rounded-lg shadow-lg p-4 hidden lg:block animate-float animate-delay-400">
+                        <div class="flex items-center gap-3">
+                            <div class="w-3 h-3 bg-accent rounded-full animate-pulse"></div>
+                            <span class="text-sm font-medium">2.3M+ Utilisateurs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Overview Section -->
+    <section class="py-20 bg-white scroll-reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-semibold text-text-primary mb-6">
+                    Une plateforme, des possibilités infinies
+                </h2>
+                <p class="text-xl text-text-secondary max-w-3xl mx-auto">
+                    Découvrez comment TeamFlow Pro transforme chaque aspect de votre gestion d'équipe avec des modules intelligents et interconnectés.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Employee Management -->
+                <div class="group card hover:shadow-xl transition-all duration-500 cursor-pointer transform hover:-translate-y-3 animate-fade-in-up" onclick="showModuleDetails('employee')">
+                    <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
+                        <svg class="w-6 h-6 text-primary group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2 group-hover:text-primary transition-colors duration-300">Gestion des Employés</h3>
+                    <p class="text-text-secondary text-sm">Profils complets, suivi des performances et gestion des talents centralisée.</p>
+                </div>
+
+                <!-- Project Workflows -->
+                <div class="group card hover:shadow-xl transition-all duration-500 cursor-pointer transform hover:-translate-y-3 animate-fade-in-up" style="animation-delay: 0.1s;" onclick="showModuleDetails('project')">
+                    <div class="w-12 h-12 bg-accent-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-accent transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
+                        <svg class="w-6 h-6 text-accent group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2 group-hover:text-accent transition-colors duration-300">Flux de Projets</h3>
+                    <p class="text-text-secondary text-sm">Orchestration intelligente des tâches avec automatisation des workflows.</p>
+                </div>
+
+                <!-- Communication Suite -->
+                <div class="group card hover:shadow-xl transition-all duration-500 cursor-pointer transform hover:-translate-y-3 animate-fade-in-up" style="animation-delay: 0.2s;" onclick="showModuleDetails('communication')">
+                    <div class="w-12 h-12 bg-success-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-success transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
+                        <svg class="w-6 h-6 text-success group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2 group-hover:text-success transition-colors duration-300">Suite Communication</h3>
+                    <p class="text-text-secondary text-sm">Chat temps réel, visioconférence et collaboration sans friction.</p>
+                </div>
+
+                <!-- Analytics Engine -->
+                <div class="group card hover:shadow-xl transition-all duration-500 cursor-pointer transform hover:-translate-y-3 animate-fade-in-up" style="animation-delay: 0.3s;" onclick="showModuleDetails('analytics')">
+                    <div class="w-12 h-12 bg-warning-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-warning transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
+                        <svg class="w-6 h-6 text-warning group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2 group-hover:text-warning transition-colors duration-300">Moteur d'Analyse</h3>
+                    <p class="text-text-secondary text-sm">Insights pilotés par l'IA pour optimiser les performances d'équipe.</p>
+                </div>
+            </div>
+
+            <!-- Module Details Modal -->
+            <div id="moduleModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 backdrop-blur-sm animate-fade-in">
+                <div class="bg-white rounded-lg max-w-2xl w-full p-8 animate-scale-in shadow-2xl transform transition-all duration-300">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 id="modalTitle" class="text-2xl font-semibold text-text-primary"></h3>
+                        <button onclick="closeModal()" class="text-text-secondary hover:text-text-primary transform transition-all duration-300 hover:scale-110 hover:rotate-90">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="modalContent" class="text-text-secondary mb-6"></div>
+                    <a href="platform_overview.html" class="btn-primary inline-block">En Savoir Plus</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Section -->
+    <section class="py-20 bg-surface scroll-reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-semibold text-text-primary mb-6">
+                    Rejoignez plus de 2,000 entreprises qui nous font confiance
+                </h2>
+                <p class="text-xl text-text-secondary">
+                    Des startups aux entreprises du Fortune 500, découvrez pourquoi TeamFlow Pro est le choix préféré.
+                </p>
+            </div>
+
+            <!-- Company Logos -->
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center mb-16 opacity-60">
+                <div class="flex justify-center">
+                    <div class="w-24 h-12 bg-secondary-200 rounded flex items-center justify-center">
+                        <span class="text-xs font-medium text-secondary-600">TechCorp</span>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <div class="w-24 h-12 bg-secondary-200 rounded flex items-center justify-center">
+                        <span class="text-xs font-medium text-secondary-600">InnovateLab</span>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <div class="w-24 h-12 bg-secondary-200 rounded flex items-center justify-center">
+                        <span class="text-xs font-medium text-secondary-600">GlobalTech</span>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <div class="w-24 h-12 bg-secondary-200 rounded flex items-center justify-center">
+                        <span class="text-xs font-medium text-secondary-600">FutureWork</span>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <div class="w-24 h-12 bg-secondary-200 rounded flex items-center justify-center">
+                        <span class="text-xs font-medium text-secondary-600">SmartFlow</span>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <div class="w-24 h-12 bg-secondary-200 rounded flex items-center justify-center">
+                        <span class="text-xs font-medium text-secondary-600">TeamSync</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card group hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 animate-fade-in-up">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2" 
+                             alt="Portrait de Marc Dubois, Directeur IT chez TechCorp" 
+                             class="w-12 h-12 rounded-full object-cover mr-4 transition-transform duration-300 group-hover:scale-110"
+                             loading="lazy">
+                        <div>
+                            <h4 class="font-medium text-text-primary">Marc Dubois</h4>
+                            <p class="text-sm text-text-secondary">Directeur IT, TechCorp</p>
+                        </div>
+                    </div>
+                    <p class="text-text-secondary italic">"TeamFlow Pro a révolutionné notre façon de gérer les équipes. L'intégration s'est faite sans accroc et les résultats sont impressionnants."</p>
+                    <div class="flex mt-4">
+                        <span class="text-warning text-sm">★★★★★</span>
+                    </div>
+                </div>
+
+                <div class="card group hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 animate-fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2" 
+                             alt="Portrait de Sophie Martin, Responsable RH chez InnovateLab" 
+                             class="w-12 h-12 rounded-full object-cover mr-4 transition-transform duration-300 group-hover:scale-110"
+                             loading="lazy">
+                        <div>
+                            <h4 class="font-medium text-text-primary">Sophie Martin</h4>
+                            <p class="text-sm text-text-secondary">Responsable RH, InnovateLab</p>
+                        </div>
+                    </div>
+                    <p class="text-text-secondary italic">"L'expérience utilisateur est exceptionnelle. Nos employés ont adopté la plateforme immédiatement, ce qui est rare avec ce type d'outil."</p>
+                    <div class="flex mt-4">
+                        <span class="text-warning text-sm">★★★★★</span>
+                    </div>
+                </div>
+
+                <div class="card group hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 animate-fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&dpr=2" 
+                             alt="Portrait de Pierre Leroy, CEO chez GlobalTech" 
+                             class="w-12 h-12 rounded-full object-cover mr-4 transition-transform duration-300 group-hover:scale-110"
+                             loading="lazy">
+                        <div>
+                            <h4 class="font-medium text-text-primary">Pierre Leroy</h4>
+                            <p class="text-sm text-text-secondary">CEO, GlobalTech</p>
+                        </div>
+                    </div>
+                    <p class="text-text-secondary italic">"ROI visible dès le premier mois. TeamFlow Pro nous a permis d'optimiser nos processus et d'améliorer significativement notre productivité."</p>
+                    <div class="flex mt-4">
+                        <span class="text-warning text-sm">★★★★★</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-primary text-white relative overflow-hidden scroll-reveal">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary-700 to-accent-600 animate-pulse opacity-80"></div>
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl lg:text-4xl font-semibold mb-6">
+                Prêt à transformer votre gestion d'équipe ?
+            </h2>
+            <p class="text-xl text-primary-100 mb-8">
+                Rejoignez des milliers d'entreprises qui ont déjà fait le choix de l'excellence avec TeamFlow Pro.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact_and_demo.html" class="bg-white text-primary px-8 py-4 rounded-lg font-medium hover:bg-primary-50 transition-colors">
+                    Commencer l'Essai Gratuit
+                </a>
+                <a href="platform_overview.html" class="border-2 border-white text-white px-8 py-4 rounded-lg font-medium hover:bg-white hover:text-primary transition-colors">
+                    Découvrir la Plateforme
+                </a>
+            </div>
+            <p class="text-sm text-primary-200 mt-6">
+                Aucune carte de crédit requise • Configuration en 5 minutes • Support 24/7
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/components.js"></script>
+    <script>
+        // Render navigation and footer
+        document.getElementById('navigation').innerHTML = renderNavigation('home');
+        document.getElementById('footer').innerHTML = renderFooter();
+
+        // Role switching functionality
+        function switchRole(role) {
+            // Update active tab
+            document.querySelectorAll('.role-tab').forEach(tab => {
+                tab.classList.remove('bg-primary', 'text-white');
+                tab.classList.add('bg-secondary-200', 'text-secondary-700', 'hover:bg-secondary-300');
+            });
+            
+            const activeTab = document.getElementById(`role-${role}`);
+            activeTab.classList.remove('bg-secondary-200', 'text-secondary-700', 'hover:bg-secondary-300');
+            activeTab.classList.add('bg-primary', 'text-white');
+
+            // Update hero content based on role
+            const heroContent = document.getElementById('hero-content');
+            const content = {
+                it: {
+                    title: 'Sécurité et <span class="text-primary">intégration</span> sans compromis',
+                    description: 'Architecture enterprise-grade avec intégrations transparentes. Contrôlez la sécurité, la conformité et la scalabilité de votre écosystème numérique.',
+                    cta1: 'Évaluation Sécurité',
+                    cta2: 'Architecture Technique'
+                },
+                hr: {
+                    title: 'Modernisez l\'<span class="text-primary">expérience employé</span>',
+                    description: 'Outils intuitifs pour transformer la gestion RH. Automatisez les processus tout en préservant la dimension humaine de votre organisation.',
+                    cta1: 'Demo RH Personnalisée',
+                    cta2: 'Cas d\'Usage RH'
+                },
+                manager: {
+                    title: 'Visibilité et <span class="text-primary">contrôle</span> optimaux',
+                    description: 'Tableaux de bord intelligents pour piloter vos équipes. Suivez les performances, optimisez les workflows et atteignez vos objectifs.',
+                    cta1: 'Essai Manager',
+                    cta2: 'Outils de Pilotage'
+                },
+                employee: {
+                    title: 'Productivité et <span class="text-primary">collaboration</span> fluides',
+                    description: 'Interface intuitive qui simplifie votre quotidien. Collaborez efficacement, gérez vos tâches et restez connecté avec vos équipes.',
+                    cta1: 'Espace Personnel',
+                    cta2: 'Fonctionnalités'
+                }
+            };
+
+            const roleContent = content[role];
+            heroContent.innerHTML = `
+                <h1 class="text-4xl lg:text-6xl font-semibold text-text-primary mb-6 text-balance">
+                    ${roleContent.title}
+                </h1>
+                <p class="text-xl text-text-secondary mb-8 text-balance">
+                    ${roleContent.description}
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="contact_and_demo.html" class="btn-primary text-center">
+                        ${roleContent.cta1}
+                    </a>
+                    <a href="platform_overview.html" class="btn-secondary text-center">
+                        ${roleContent.cta2}
+                    </a>
+                </div>
+            `;
+        }
+
+        // Module details functionality
+        function showModuleDetails(module) {
+            const modal = document.getElementById('moduleModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+
+            const moduleData = {
+                employee: {
+                    title: 'Gestion des Employés',
+                    content: 'Centralisez toutes les informations de vos collaborateurs dans un système unifié. Profils détaillés, historique des performances, gestion des compétences et planification de carrière. Automatisez les processus RH tout en gardant une approche personnalisée.'
+                },
+                project: {
+                    title: 'Flux de Projets',
+                    content: 'Orchestrez vos projets avec des workflows intelligents qui s\'adaptent à vos besoins. Automatisation des tâches répétitives, suivi en temps réel des avancements et collaboration transparente entre les équipes.'
+                },
+                communication: {
+                    title: 'Suite Communication',
+                    content: 'Plateforme de communication unifiée combinant chat instantané, visioconférence HD et espaces de collaboration. Intégration native avec tous vos outils existants pour une expérience fluide.'
+                },
+                analytics: {
+                    title: 'Moteur d\'Analyse',
+                    content: 'Intelligence artificielle avancée pour analyser les performances d\'équipe, identifier les opportunités d\'optimisation et prédire les tendances. Tableaux de bord personnalisables et rapports automatisés.'
+                }
+            };
+
+            const data = moduleData[module];
+            title.textContent = data.title;
+            content.textContent = data.content;
+            modal.classList.remove('hidden');
+            
+            // Prevent body scroll when modal is open
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('moduleModal').classList.add('hidden');
+            // Restore body scroll
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        document.getElementById('moduleModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Initialize default role and update navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            Navigation.updateNavigation();
+            switchRole('it');
+        });
+    </script>
+</body>
+</html>

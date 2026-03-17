@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - TeamFlow Pro</title>
+    <meta name="description" content="Create your TeamFlow Pro account and start transforming your team collaboration. Free 30-day trial available.">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563EB'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E">
+</head>
+<body class="bg-background">
+    <!-- Navigation -->
+    <div id="navigation"></div>
+
+    <!-- Sign Up Section -->
+    <section class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-semibold text-text-primary mb-2">Create Your Account</h1>
+                <p class="text-text-secondary">Start your free 30-day trial today</p>
+            </div>
+
+            <div class="card-elevated">
+                <form id="signupForm" class="space-y-6" onsubmit="handleSignup(event)">
+                    <div id="formMessages"></div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="firstName" class="form-label">First Name *</label>
+                            <input 
+                                type="text" 
+                                id="firstName" 
+                                name="firstName" 
+                                class="form-input" 
+                                placeholder="John" 
+                                required
+                                autocomplete="given-name">
+                        </div>
+                        <div>
+                            <label for="lastName" class="form-label">Last Name *</label>
+                            <input 
+                                type="text" 
+                                id="lastName" 
+                                name="lastName" 
+                                class="form-input" 
+                                placeholder="Doe" 
+                                required
+                                autocomplete="family-name">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="email" class="form-label">Email Address *</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="john.doe@company.com" 
+                            required
+                            autocomplete="email">
+                    </div>
+
+                    <div>
+                        <label for="password" class="form-label">Password *</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            placeholder="••••••••" 
+                            required
+                            autocomplete="new-password"
+                            minlength="8">
+                        <p class="text-xs text-text-secondary mt-1">
+                            Must be at least 8 characters with uppercase, lowercase, and number
+                        </p>
+                    </div>
+
+                    <div>
+                        <label for="confirmPassword" class="form-label">Confirm Password *</label>
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword" 
+                            class="form-input" 
+                            placeholder="••••••••" 
+                            required
+                            autocomplete="new-password">
+                    </div>
+
+                    <div class="flex items-start">
+                        <input 
+                            type="checkbox" 
+                            id="terms" 
+                            name="terms" 
+                            class="mt-1 mr-3" 
+                            required>
+                        <label for="terms" class="text-sm text-text-secondary">
+                            I agree to the <a href="javascript:void(0)" class="text-primary hover:underline">Terms of Service</a> 
+                            and <a href="javascript:void(0)" class="text-primary hover:underline">Privacy Policy</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full">
+                        Create Account
+                    </button>
+
+                    <p class="text-center text-sm text-text-secondary">
+                        Already have an account? 
+                        <a href="login.html" class="text-primary hover:underline font-medium">Sign in</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/components.js"></script>
+    <script>
+        // Render navigation and footer
+        document.getElementById('navigation').innerHTML = renderNavigation();
+        document.getElementById('footer').innerHTML = renderFooter();
+
+        // Redirect if already authenticated
+        Navigation.redirectIfAuthenticated();
+
+        /**
+         * Handle signup form submission
+         */
+        function handleSignup(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            const messagesContainer = document.getElementById('formMessages');
+            
+            // Clear previous messages
+            messagesContainer.innerHTML = '';
+
+            // Get form values
+            const firstName = formData.get('firstName').trim();
+            const lastName = formData.get('lastName').trim();
+            const email = formData.get('email').trim();
+            const password = formData.get('password');
+            const confirmPassword = formData.get('confirmPassword');
+
+            // Validate fields
+            let isValid = true;
+
+            // Clear previous errors
+            document.querySelectorAll('.form-input').forEach(input => {
+                FormValidation.clearError(input);
+            });
+
+            // Validate name
+            if (!firstName || firstName.length < 2) {
+                FormValidation.showError(document.getElementById('firstName'), 'First name must be at least 2 characters');
+                isValid = false;
+            }
+
+            if (!lastName || lastName.length < 2) {
+                FormValidation.showError(document.getElementById('lastName'), 'Last name must be at least 2 characters');
+                isValid = false;
+            }
+
+            // Validate email
+            if (!FormValidation.validateEmail(email)) {
+                FormValidation.showError(document.getElementById('email'), 'Please enter a valid email address');
+                isValid = false;
+            }
+
+            // Validate password
+            const passwordValidation = Auth.validatePassword(password);
+            if (!passwordValidation.valid) {
+                FormValidation.showError(document.getElementById('password'), passwordValidation.message);
+                isValid = false;
+            }
+
+            // Validate password confirmation
+            if (password !== confirmPassword) {
+                FormValidation.showError(document.getElementById('confirmPassword'), 'Passwords do not match');
+                isValid = false;
+            }
+
+            if (!isValid) {
+                return;
+            }
+
+            // Attempt registration
+            const result = Auth.register({
+                name: `${firstName} ${lastName}`,
+                email: email,
+                password: password
+            });
+
+            if (result.success) {
+                FormValidation.showSuccess(messagesContainer, result.message);
+                form.reset();
+                
+                // Redirect to dashboard after 1.5 seconds
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+            } else {
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'bg-error-50 border border-error text-error px-4 py-3 rounded-lg mb-4';
+                errorDiv.innerHTML = `
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>${result.message}</span>
+                    </div>
+                `;
+                messagesContainer.appendChild(errorDiv);
+            }
+        }
+
+        // Update navigation on load
+        document.addEventListener('DOMContentLoaded', () => {
+            Navigation.updateNavigation();
+        });
+    </script>
+</body>
+</html>
+

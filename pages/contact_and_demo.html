@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Démo - TeamFlow Pro</title>
+    <meta name="description" content="Découvrez TeamFlow Pro avec nos options d'engagement personnalisées : essais gratuits, démonstrations entreprise et consultations sur mesure. Support multi-niveaux disponible 24/7.">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563EB'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E">
+  </head>
+<body class="bg-background">
+    <!-- Navigation -->
+    <div id="navigation"></div>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-primary-50 to-accent-50 overflow-hidden">
+        <div class="absolute inset-0 bg-white/50"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="text-center">
+                <h1 class="text-4xl lg:text-5xl font-semibold text-text-primary mb-6 text-balance">
+                    Découvrez TeamFlow Pro <span class="text-primary">à votre rythme</span>
+                </h1>
+                <p class="text-xl text-text-secondary mb-8 max-w-3xl mx-auto text-balance">
+                    Choisissez l'option qui correspond le mieux à vos besoins : essai autonome, démonstration personnalisée ou consultation entreprise complète.
+                </p>
+
+                <!-- Quick Action Cards -->
+                <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                    <div class="card text-center cursor-pointer hover:shadow-lg transition-all duration-300" onclick="showTrialForm()">
+                        <div class="w-12 h-12 bg-success-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-6 h-6 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-text-primary mb-2">Essai Gratuit</h3>
+                        <p class="text-text-secondary text-sm mb-4">Commencez immédiatement avec un accès complet de 30 jours</p>
+                        <span class="text-success font-medium text-sm">Démarrage instantané →</span>
+                    </div>
+
+                    <div class="card text-center cursor-pointer hover:shadow-lg transition-all duration-300" onclick="showDemoForm()">
+                        <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-text-primary mb-2">Démo Personnalisée</h3>
+                        <p class="text-text-secondary text-sm mb-4">Présentation adaptée à vos besoins spécifiques</p>
+                        <span class="text-primary font-medium text-sm">Planifier maintenant →</span>
+                    </div>
+
+                    <div class="card text-center cursor-pointer hover:shadow-lg transition-all duration-300" onclick="showConsultationForm()">
+                        <div class="w-12 h-12 bg-accent-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-text-primary mb-2">Consultation Entreprise</h3>
+                        <p class="text-text-secondary text-sm mb-4">Analyse complète et stratégie d'implémentation</p>
+                        <span class="text-accent font-medium text-sm">Nous contacter →</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Forms Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Trial Form -->
+            <div id="trialForm" class="hidden max-w-2xl mx-auto">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-semibold text-text-primary mb-4">Commencez votre essai gratuit</h2>
+                    <p class="text-text-secondary">Accès complet à toutes les fonctionnalités pendant 30 jours. Aucune carte de crédit requise.</p>
+                </div>
+
+                <form id="trialFormElement" class="card-elevated space-y-6" onsubmit="handleTrialSubmit(event)">
+                    <div id="trialFormMessages"></div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="trialFirstName" class="form-label">Prénom *</label>
+                            <input type="text" id="trialFirstName" name="firstName" class="form-input" placeholder="Jean" required autocomplete="given-name">
+                        </div>
+                        <div>
+                            <label for="trialLastName" class="form-label">Nom *</label>
+                            <input type="text" id="trialLastName" name="lastName" class="form-input" placeholder="Dupont" required autocomplete="family-name">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="trialEmail" class="form-label">Email professionnel *</label>
+                        <input type="email" id="trialEmail" name="email" class="form-input" placeholder="jean.dupont@entreprise.com" required autocomplete="email">
+                    </div>
+
+                    <div>
+                        <label for="trialCompany" class="form-label">Entreprise *</label>
+                        <input type="text" id="trialCompany" name="company" class="form-input" placeholder="Nom de votre entreprise" required autocomplete="organization">
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="form-label">Taille de l'équipe</label>
+                            <select class="form-input">
+                                <option>1-10 employés</option>
+                                <option>11-50 employés</option>
+                                <option>51-200 employés</option>
+                                <option>201-1000 employés</option>
+                                <option>1000+ employés</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">Secteur d'activité</label>
+                            <select class="form-input">
+                                <option>Technologie</option>
+                                <option>Services financiers</option>
+                                <option>Santé</option>
+                                <option>Éducation</option>
+                                <option>Commerce de détail</option>
+                                <option>Autre</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <input type="checkbox" class="mt-1 mr-3" required>
+                        <label class="text-sm text-text-secondary">
+                            J'accepte les <a href="javascript:void(0)" class="text-primary hover:underline">conditions d'utilisation</a> et la <a href="javascript:void(0)" class="text-primary hover:underline">politique de confidentialité</a>. Conforme RGPD.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full">
+                        Démarrer l'essai gratuit
+                    </button>
+
+                    <p class="text-center text-sm text-text-secondary">
+                        Configuration automatique en moins de 2 minutes
+                    </p>
+                </form>
+            </div>
+
+            <!-- Demo Form -->
+            <div id="demoForm" class="hidden max-w-2xl mx-auto">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-semibold text-text-primary mb-4">Planifiez votre démonstration</h2>
+                    <p class="text-text-secondary">Présentation personnalisée de 30 minutes adaptée à vos besoins spécifiques.</p>
+                </div>
+
+                <form class="card-elevated space-y-6" onsubmit="handleDemoSubmit(event)">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="form-label">Prénom *</label>
+                            <input type="text" class="form-input" placeholder="Marie" required>
+                        </div>
+                        <div>
+                            <label class="form-label">Nom *</label>
+                            <input type="text" class="form-input" placeholder="Martin" required>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="form-label">Email professionnel *</label>
+                            <input type="email" class="form-input" placeholder="marie.martin@entreprise.com" required>
+                        </div>
+                        <div>
+                            <label class="form-label">Téléphone</label>
+                            <input type="tel" class="form-input" placeholder="+33 1 23 45 67 89">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label">Entreprise *</label>
+                        <input type="text" class="form-input" placeholder="Nom de votre entreprise" required>
+                    </div>
+
+                    <div>
+                        <label class="form-label">Votre rôle *</label>
+                        <select class="form-input" required>
+                            <option value="">Sélectionnez votre rôle</option>
+                            <option>Directeur IT / CTO</option>
+                            <option>Responsable RH</option>
+                            <option>Manager d'équipe</option>
+                            <option>Chef de projet</option>
+                            <option>Autre</option>
+                        </select>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="form-label">Taille de l'équipe</label>
+                            <select class="form-input">
+                                <option>1-10 employés</option>
+                                <option>11-50 employés</option>
+                                <option>51-200 employés</option>
+                                <option>201-1000 employés</option>
+                                <option>1000+ employés</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">Fuseau horaire préféré</label>
+                            <select class="form-input">
+                                <option>Europe/Paris (CET)</option>
+                                <option>Europe/London (GMT)</option>
+                                <option>Europe/Berlin (CET)</option>
+                                <option>Europe/Madrid (CET)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label">Défis actuels (optionnel)</label>
+                        <textarea class="form-input h-24" placeholder="Décrivez brièvement vos défis actuels en gestion d'équipe..."></textarea>
+                    </div>
+
+                    <div class="flex items-start">
+                        <input type="checkbox" class="mt-1 mr-3" required>
+                        <label class="text-sm text-text-secondary">
+                            J'accepte d'être contacté par TeamFlow Pro concernant cette demande de démonstration.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full">
+                        Planifier la démonstration
+                    </button>
+
+                    <p class="text-center text-sm text-text-secondary">
+                        Nous vous contacterons dans les 24h pour confirmer le créneau
+                    </p>
+                </form>
+            </div>
+
+            <!-- Consultation Form -->
+            <div id="consultationForm" class="hidden max-w-2xl mx-auto">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-semibold text-text-primary mb-4">Consultation entreprise</h2>
+                    <p class="text-text-secondary">Analyse approfondie de vos besoins et stratégie d'implémentation personnalisée.</p>
+                </div>
+
+                <form class="card-elevated space-y-6" onsubmit="handleConsultationSubmit(event)">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="form-label">Prénom *</label>
+                            <input type="text" class="form-input" placeholder="Pierre" required>
+                        </div>
+                        <div>
+                            <label class="form-label">Nom *</label>
+                            <input type="text" class="form-input" placeholder="Leroy" required>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="form-label">Email professionnel *</label>
+                            <input type="email" class="form-input" placeholder="pierre.leroy@entreprise.com" required>
+                        </div>
+                        <div>
+                            <label class="form-label">Téléphone *</label>
+                            <input type="tel" class="form-input" placeholder="+33 1 23 45 67 89" required>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="form-label">Entreprise *</label>
+                            <input type="text" class="form-input" placeholder="Nom de votre entreprise" required>
+                        </div>
+                        <div>
+                            <label class="form-label">Site web de l'entreprise</label>
+                            <input type="url" class="form-input" placeholder="https://www.entreprise.com">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="form-label">Votre rôle *</label>
+                            <select class="form-input" required>
+                                <option value="">Sélectionnez votre rôle</option>
+                                <option>CEO / Directeur Général</option>
+                                <option>CTO / Directeur Technique</option>
+                                <option>CHRO / Directeur RH</option>
+                                <option>COO / Directeur Opérationnel</option>
+                                <option>Autre dirigeant</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">Taille de l'entreprise *</label>
+                            <select class="form-input" required>
+                                <option value="">Sélectionnez la taille</option>
+                                <option>50-200 employés</option>
+                                <option>200-500 employés</option>
+                                <option>500-1000 employés</option>
+                                <option>1000-5000 employés</option>
+                                <option>5000+ employés</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label">Secteur d'activité *</label>
+                        <select class="form-input" required>
+                            <option value="">Sélectionnez votre secteur</option>
+                            <option>Technologie / Software</option>
+                            <option>Services financiers</option>
+                            <option>Santé / Pharmaceutique</option>
+                            <option>Éducation</option>
+                            <option>Commerce / Retail</option>
+                            <option>Manufacturing</option>
+                            <option>Consulting</option>
+                            <option>Autre</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="form-label">Budget annuel estimé</label>
+                        <select class="form-input">
+                            <option>À déterminer</option>
+                            <option>10 000€ - 50 000€</option>
+                            <option>50 000€ - 100 000€</option>
+                            <option>100 000€ - 250 000€</option>
+                            <option>250 000€+</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="form-label">Calendrier de mise en œuvre</label>
+                        <select class="form-input">
+                            <option>Immédiat (0-3 mois)</option>
+                            <option>Court terme (3-6 mois)</option>
+                            <option>Moyen terme (6-12 mois)</option>
+                            <option>Long terme (12+ mois)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="form-label">Défis et objectifs *</label>
+                        <textarea class="form-input h-32" placeholder="Décrivez vos défis actuels, objectifs stratégiques et attentes concernant une solution de gestion d'équipe..." required></textarea>
+                    </div>
+
+                    <div class="flex items-start">
+                        <input type="checkbox" class="mt-1 mr-3" required>
+                        <label class="text-sm text-text-secondary">
+                            J'autorise TeamFlow Pro à me contacter concernant cette demande et accepte la <a href="javascript:void(0)" class="text-primary hover:underline">politique de confidentialité</a>.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full">
+                        Demander une consultation
+                    </button>
+
+                    <p class="text-center text-sm text-text-secondary">
+                        Un expert vous contactera dans les 4h ouvrées
+                    </p>
+                </form>
+            </div>
+
+            <!-- Back Button -->
+            <div class="text-center mt-8">
+                <button onclick="showMainOptions()" class="text-primary hover:underline font-medium">
+                    ← Retour aux options
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Options Section -->
+    <section class="py-20 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-semibold text-text-primary mb-6">
+                    Support multi-niveaux disponible 24/7
+                </h2>
+                <p class="text-xl text-text-secondary max-w-3xl mx-auto">
+                    De l'aide immédiate aux consultations stratégiques, nous sommes là pour vous accompagner à chaque étape.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Live Chat -->
+                <div class="card text-center">
+                    <div class="w-12 h-12 bg-success-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2">Chat en Direct</h3>
+                    <p class="text-text-secondary text-sm mb-4">Assistance immédiate avec IA et transfert vers un expert</p>
+                    <button onclick="openLiveChat()" class="text-success font-medium text-sm hover:underline">
+                        Démarrer le chat →
+                    </button>
+                    <div class="mt-2 flex items-center justify-center">
+                        <div class="w-2 h-2 bg-success rounded-full mr-2"></div>
+                        <span class="text-xs text-success">En ligne</span>
+                    </div>
+                </div>
+
+                <!-- Video Support -->
+                <div class="card text-center">
+                    <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2">Support Vidéo</h3>
+                    <p class="text-text-secondary text-sm mb-4">Partage d'écran et résolution collaborative</p>
+                    <button onclick="scheduleVideoCall()" class="text-primary font-medium text-sm hover:underline">
+                        Planifier un appel →
+                    </button>
+                    <div class="mt-2">
+                        <span class="text-xs text-text-secondary">Disponible 9h-18h CET</span>
+                    </div>
+                </div>
+
+                <!-- Knowledge Base -->
+                <div class="card text-center">
+                    <div class="w-12 h-12 bg-accent-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2">Base de Connaissances</h3>
+                    <p class="text-text-secondary text-sm mb-4">Guides, tutoriels et FAQ détaillés</p>
+                    <a href="resources_and_learning.html" class="text-accent font-medium text-sm hover:underline">
+                        Parcourir les ressources →
+                    </a>
+                    <div class="mt-2">
+                        <span class="text-xs text-text-secondary">500+ articles</span>
+                    </div>
+                </div>
+
+                <!-- Enterprise Support -->
+                <div class="card text-center">
+                    <div class="w-12 h-12 bg-warning-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2">Support Entreprise</h3>
+                    <p class="text-text-secondary text-sm mb-4">Account manager dédié et SLA prioritaire</p>
+                    <button onclick="showConsultationForm()" class="text-warning font-medium text-sm hover:underline">
+                        Nous contacter →
+                    </button>
+                    <div class="mt-2">
+                        <span class="text-xs text-text-secondary">Réponse < 2h</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Status Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl font-semibold text-text-primary mb-4">État du système en temps réel</h2>
+                <p class="text-text-secondary">Transparence totale sur la disponibilité de nos services</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="card">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-text-primary">Services principaux</h3>
+                        <div class="flex items-center">
+                            <div class="w-3 h-3 bg-success rounded-full mr-2"></div>
+                            <span class="text-sm text-success font-medium">Tous les systèmes opérationnels</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between py-3 border-b border-secondary-100">
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-success rounded-full mr-3"></div>
+                                <span class="text-text-primary">Plateforme principale</span>
+                            </div>
+                            <span class="text-sm text-success">Opérationnel</span>
+                        </div>
+
+                        <div class="flex items-center justify-between py-3 border-b border-secondary-100">
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-success rounded-full mr-3"></div>
+                                <span class="text-text-primary">API & Intégrations</span>
+                            </div>
+                            <span class="text-sm text-success">Opérationnel</span>
+                        </div>
+
+                        <div class="flex items-center justify-between py-3 border-b border-secondary-100">
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-success rounded-full mr-3"></div>
+                                <span class="text-text-primary">Communication Suite</span>
+                            </div>
+                            <span class="text-sm text-success">Opérationnel</span>
+                        </div>
+
+                        <div class="flex items-center justify-between py-3">
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-success rounded-full mr-3"></div>
+                                <span class="text-text-primary">Analytics Engine</span>
+                            </div>
+                            <span class="text-sm text-success">Opérationnel</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-secondary-200">
+                        <div class="grid md:grid-cols-3 gap-6 text-center">
+                            <div>
+                                <div class="text-2xl font-semibold text-success mb-1">99.97%</div>
+                                <div class="text-sm text-text-secondary">Uptime (30 jours)</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-semibold text-primary mb-1">< 200ms</div>
+                                <div class="text-sm text-text-secondary">Temps de réponse moyen</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-semibold text-accent mb-1">0</div>
+                                <div class="text-sm text-text-secondary">Incidents majeurs (7 jours)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 text-center">
+                        <a href="javascript:void(0)" class="text-primary hover:underline text-sm">
+                            Voir l'historique complet →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Chat Widget -->
+    <div id="liveChatWidget" class="hidden fixed bottom-6 right-6 z-50">
+        <div class="bg-white rounded-lg shadow-lg border border-secondary-200 w-80">
+            <div class="bg-primary text-white p-4 rounded-t-lg flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-3 h-3 bg-success rounded-full mr-2"></div>
+                    <span class="font-medium">Support TeamFlow Pro</span>
+                </div>
+                <button onclick="closeLiveChat()" class="text-white hover:text-primary-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-4">
+                <div class="mb-4">
+                    <div class="bg-secondary-100 rounded-lg p-3 mb-2">
+                        <p class="text-sm text-text-primary">Bonjour ! Je suis Sophie, votre assistante virtuelle. Comment puis-je vous aider aujourd'hui ?</p>
+                    </div>
+                </div>
+                <div class="flex">
+                    <input type="text" placeholder="Tapez votre message..." class="flex-1 px-3 py-2 border border-secondary-300 rounded-l-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    <button class="bg-primary text-white px-4 py-2 rounded-r-lg hover:bg-primary-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-2">
+                    <button class="text-xs bg-secondary-100 text-secondary-700 px-2 py-1 rounded hover:bg-secondary-200">
+                        Essai gratuit
+                    </button>
+                    <button class="text-xs bg-secondary-100 text-secondary-700 px-2 py-1 rounded hover:bg-secondary-200">
+                        Tarifs
+                    </button>
+                    <button class="text-xs bg-secondary-100 text-secondary-700 px-2 py-1 rounded hover:bg-secondary-200">
+                        Fonctionnalités
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/components.js"></script>
+    <script>
+        // Render navigation and footer
+        document.getElementById('navigation').innerHTML = renderNavigation('contact');
+        document.getElementById('footer').innerHTML = renderFooter();
+
+        // Form display functions
+        function showTrialForm() {
+            hideAllForms();
+            document.getElementById('trialForm').classList.remove('hidden');
+        }
+
+        function showDemoForm() {
+            hideAllForms();
+            document.getElementById('demoForm').classList.remove('hidden');
+        }
+
+        function showConsultationForm() {
+            hideAllForms();
+            document.getElementById('consultationForm').classList.remove('hidden');
+        }
+
+        function showMainOptions() {
+            hideAllForms();
+        }
+
+        function hideAllForms() {
+            document.getElementById('trialForm').classList.add('hidden');
+            document.getElementById('demoForm').classList.add('hidden');
+            document.getElementById('consultationForm').classList.add('hidden');
+        }
+
+        // Form submission handlers with validation
+        function handleTrialSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            const messagesContainer = document.getElementById('trialFormMessages');
+            
+            messagesContainer.innerHTML = '';
+            
+            // Clear previous errors
+            form.querySelectorAll('.form-input').forEach(input => {
+                FormValidation.clearError(input);
+            });
+            
+            const firstName = formData.get('firstName')?.trim();
+            const lastName = formData.get('lastName')?.trim();
+            const email = formData.get('email')?.trim();
+            const company = formData.get('company')?.trim();
+            
+            let isValid = true;
+            
+            if (!firstName || firstName.length < 2) {
+                FormValidation.showError(document.getElementById('trialFirstName'), 'Le prénom doit contenir au moins 2 caractères');
+                isValid = false;
+            }
+            
+            if (!lastName || lastName.length < 2) {
+                FormValidation.showError(document.getElementById('trialLastName'), 'Le nom doit contenir au moins 2 caractères');
+                isValid = false;
+            }
+            
+            if (!FormValidation.validateEmail(email)) {
+                FormValidation.showError(document.getElementById('trialEmail'), 'Veuillez entrer une adresse email valide');
+                isValid = false;
+            }
+            
+            if (!company || company.length < 2) {
+                FormValidation.showError(document.getElementById('trialCompany'), 'Le nom de l\'entreprise est requis');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            FormValidation.showSuccess(messagesContainer, 'Merci ! Votre essai gratuit sera configuré dans les prochaines minutes. Vérifiez votre email pour les instructions de connexion.');
+            form.reset();
+        }
+
+        function handleDemoSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            // Clear previous errors
+            form.querySelectorAll('.form-input').forEach(input => {
+                FormValidation.clearError(input);
+            });
+            
+            const email = formData.get('email')?.trim();
+            const phone = formData.get('phone')?.trim();
+            
+            let isValid = true;
+            
+            if (!FormValidation.validateEmail(email)) {
+                const emailField = form.querySelector('input[type="email"]');
+                FormValidation.showError(emailField, 'Veuillez entrer une adresse email valide');
+                isValid = false;
+            }
+            
+            if (phone && !FormValidation.validatePhone(phone)) {
+                const phoneField = form.querySelector('input[type="tel"]');
+                FormValidation.showError(phoneField, 'Veuillez entrer un numéro de téléphone valide');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            alert('Merci ! Nous vous contacterons dans les 24h pour planifier votre démonstration personnalisée.');
+            form.reset();
+        }
+
+        function handleConsultationSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            // Clear previous errors
+            form.querySelectorAll('.form-input, textarea').forEach(input => {
+                FormValidation.clearError(input);
+            });
+            
+            const email = formData.get('email')?.trim();
+            const phone = formData.get('phone')?.trim();
+            const url = formData.get('website')?.trim();
+            
+            let isValid = true;
+            
+            if (!FormValidation.validateEmail(email)) {
+                const emailField = form.querySelector('input[type="email"]');
+                FormValidation.showError(emailField, 'Veuillez entrer une adresse email valide');
+                isValid = false;
+            }
+            
+            if (phone && !FormValidation.validatePhone(phone)) {
+                const phoneField = form.querySelector('input[type="tel"]');
+                FormValidation.showError(phoneField, 'Veuillez entrer un numéro de téléphone valide');
+                isValid = false;
+            }
+            
+            if (url && !FormValidation.validateURL(url)) {
+                const urlField = form.querySelector('input[type="url"]');
+                FormValidation.showError(urlField, 'Veuillez entrer une URL valide');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            alert('Merci ! Un expert vous contactera dans les 4h ouvrées pour discuter de vos besoins spécifiques.');
+            form.reset();
+        }
+
+        // Live chat functions
+        function openLiveChat() {
+            document.getElementById('liveChatWidget').classList.remove('hidden');
+        }
+
+        function closeLiveChat() {
+            document.getElementById('liveChatWidget').classList.add('hidden');
+        }
+
+        // Support functions
+        function scheduleVideoCall() {
+            alert('Redirection vers le calendrier de planification...');
+        }
+
+        // Update navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            Navigation.updateNavigation();
+            
+            // Initialize page
+            // Auto-show live chat after 30 seconds
+            setTimeout(() => {
+                if (!document.getElementById('liveChatWidget').classList.contains('hidden')) return;
+                
+                // Show a subtle notification
+                const notification = document.createElement('div');
+                notification.className = 'fixed bottom-6 right-6 bg-primary text-white p-3 rounded-lg shadow-lg z-50 cursor-pointer';
+                notification.innerHTML = `
+                    <div class="flex items-center">
+                        <div class="w-2 h-2 bg-success rounded-full mr-2"></div>
+                        <span class="text-sm">Besoin d'aide ? Cliquez pour discuter</span>
+                    </div>
+                `;
+                notification.onclick = () => {
+                    openLiveChat();
+                    notification.remove();
+                };
+                document.body.appendChild(notification);
+
+                // Auto-remove after 10 seconds
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 10000);
+            }, 30000);
+        });
+    </script>
+</body>
+</html>

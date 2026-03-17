@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TeamFlow Pro</title>
+    <meta name="description" content="Sign in to your TeamFlow Pro account to access your dashboard and team collaboration tools.">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563EB'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E">
+</head>
+<body class="bg-background">
+    <!-- Navigation -->
+    <div id="navigation"></div>
+
+    <!-- Login Section -->
+    <section class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-semibold text-text-primary mb-2">Welcome Back</h1>
+                <p class="text-text-secondary">Sign in to your TeamFlow Pro account</p>
+            </div>
+
+            <div class="card-elevated">
+                <form id="loginForm" class="space-y-6" onsubmit="handleLogin(event)">
+                    <div id="formMessages"></div>
+
+                    <div>
+                        <label for="email" class="form-label">Email Address *</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="john.doe@company.com" 
+                            required
+                            autocomplete="email">
+                    </div>
+
+                    <div>
+                        <label for="password" class="form-label">Password *</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            placeholder="••••••••" 
+                            required
+                            autocomplete="current-password">
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input 
+                                type="checkbox" 
+                                id="remember" 
+                                name="remember" 
+                                class="mr-2">
+                            <label for="remember" class="text-sm text-text-secondary">Remember me</label>
+                        </div>
+                        <a href="javascript:void(0)" class="text-sm text-primary hover:underline">
+                            Forgot password?
+                        </a>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full">
+                        Sign In
+                    </button>
+
+                    <p class="text-center text-sm text-text-secondary">
+                        Don't have an account? 
+                        <a href="signup.html" class="text-primary hover:underline font-medium">Sign up</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/components.js"></script>
+    <script>
+        // Render navigation and footer
+        document.getElementById('navigation').innerHTML = renderNavigation();
+        document.getElementById('footer').innerHTML = renderFooter();
+
+        // Redirect if already authenticated
+        Navigation.redirectIfAuthenticated();
+
+        /**
+         * Handle login form submission
+         */
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            const messagesContainer = document.getElementById('formMessages');
+            
+            // Clear previous messages
+            messagesContainer.innerHTML = '';
+
+            // Get form values
+            const email = formData.get('email').trim();
+            const password = formData.get('password');
+
+            // Clear previous errors
+            document.querySelectorAll('.form-input').forEach(input => {
+                FormValidation.clearError(input);
+            });
+
+            // Validate fields
+            let isValid = true;
+
+            if (!email) {
+                FormValidation.showError(document.getElementById('email'), 'Email is required');
+                isValid = false;
+            } else if (!FormValidation.validateEmail(email)) {
+                FormValidation.showError(document.getElementById('email'), 'Please enter a valid email address');
+                isValid = false;
+            }
+
+            if (!password) {
+                FormValidation.showError(document.getElementById('password'), 'Password is required');
+                isValid = false;
+            }
+
+            if (!isValid) {
+                return;
+            }
+
+            // Attempt login
+            const result = Auth.login(email, password);
+
+            if (result.success) {
+                FormValidation.showSuccess(messagesContainer, result.message);
+                
+                // Redirect to dashboard after 1 second
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1000);
+            } else {
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'bg-error-50 border border-error text-error px-4 py-3 rounded-lg mb-4';
+                errorDiv.innerHTML = `
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>${result.message}</span>
+                    </div>
+                `;
+                messagesContainer.appendChild(errorDiv);
+            }
+        }
+
+        // Update navigation on load
+        document.addEventListener('DOMContentLoaded', () => {
+            Navigation.updateNavigation();
+        });
+    </script>
+</body>
+</html>
+
